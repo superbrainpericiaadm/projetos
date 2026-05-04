@@ -1,0 +1,21 @@
+[Unit]
+Description=P37 Triagem - Webhook Fathom (FastAPI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=naia
+Group=naia
+WorkingDirectory=/opt/naia/superbrain/p37-triagem
+EnvironmentFile=-/opt/naia/superbrain/p37-triagem/.env
+Environment=PYTHONUNBUFFERED=1
+# CLAUDE_CODE_OAUTH_TOKEN deve estar disponível no ambiente do usuário naia
+ExecStart=/usr/bin/python3 -m uvicorn webhook_server:app --host 0.0.0.0 --port 8001
+Restart=always
+RestartSec=5
+StandardOutput=append:/opt/naia/superbrain/p37-triagem/logs/webhook.log
+StandardError=append:/opt/naia/superbrain/p37-triagem/logs/webhook.log
+
+[Install]
+WantedBy=multi-user.target

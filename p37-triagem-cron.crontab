@@ -1,0 +1,13 @@
+# P37 Triagem — crontab sugerido
+# Instalar com:  crontab -u naia /opt/naia/superbrain/p37-triagem/p37-triagem-cron.crontab
+#
+# Polling Gmail 3x ao dia (BRT) e digest às 20h
+# Servidor está em America/Sao_Paulo (BRT, UTC-3); sem ajuste necessário.
+
+CLAUDE_CODE_OAUTH_TOKEN=__SET_NO_AMBIENTE__
+
+# 09:00, 15:00, 21:00 BRT — Gmail polling
+0 9,15,21 * * * cd /opt/naia/superbrain/p37-triagem && /usr/bin/python3 cron_job.py >> logs/cron.log 2>&1
+
+# 20:00 BRT — digest diário
+0 20 * * * cd /opt/naia/superbrain/p37-triagem && /usr/bin/python3 cron_job.py --digest >> logs/cron.log 2>&1

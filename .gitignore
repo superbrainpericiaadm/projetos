@@ -1,0 +1,35 @@
+# Credenciais e tokens
+credentials/
+*.pickle
+*.token
+token.json
+service_account*.json
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Dados locais
+data/
+
+# Logs
+logs/
+*.log
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
