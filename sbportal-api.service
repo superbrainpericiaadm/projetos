@@ -1,0 +1,27 @@
+[Unit]
+Description=SuperBrain Portal API (Fastify)
+After=network.target postgresql.service
+Requires=network.target
+
+[Service]
+Type=simple
+User=naia
+Group=naia
+WorkingDirectory=/opt/naia/superbrain/portal/backend
+Environment=NODE_ENV=production
+Environment=PORT=3010
+Environment=HOST=127.0.0.1
+Environment=PGHOST=127.0.0.1
+Environment=PGPORT=5432
+Environment=PGUSER=naia
+Environment=PGDATABASE=naia_memory
+# IMPORTANTE: definir PGPASSWORD e JWT_SECRET via /etc/sbportal.env (EnvironmentFile) em producao
+EnvironmentFile=-/etc/sbportal.env
+ExecStart=/usr/bin/node /opt/naia/superbrain/portal/backend/server.js
+Restart=always
+RestartSec=5
+StandardOutput=append:/opt/naia/superbrain/portal/logs/api.log
+StandardError=append:/opt/naia/superbrain/portal/logs/api.err.log
+
+[Install]
+WantedBy=multi-user.target
